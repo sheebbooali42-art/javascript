@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Popup Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        button {
+            padding: 10px 10px;
+            font-size: 15px;
+            cursor: pointer;
+            background-color: aqua;
+            border-radius: 10px;
+        }
+
+        /* Popup Background */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Form Box */
+        .form-box {
+            background: white;
+            width: 300px;
+            padding: 20px;
+            margin: 150px auto;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        input {
+            margin: 10px;
+            color: red;
+        }
+
+        .input1 {
+            width: 250px;
+            height: 30px;
+            border: 2px solid green;
+
+        }
+
+        .input2 {
+            width: 250px;
+            height: 30px;
+            border: 2px solid green;
+
+
+        }
+    </style>
+</head>
+
+<body>
+    <button onclick="openForm()">Press</button>
+
+    <div class="popup" id="popup">
+        <div class="form-box">
+            <span class="close" onclick="closeForm()">×</span>
+            <h3>Contact Form</h3>
+            <input class="input1" type="text" placeholder="Enter Name">
+            <input class="input2" type="email" placeholder="Enter Email">
+            <button>Submit</button>
+        </div>
+    </div>
+    <script>
+        const inaayat = document.getElementById("popup");
+        openForm = () => {
+            inaayat.style.display = "block";
+        }
+        closeForm = () => {
+            inaayat.style.display = "none";
+        }
+    </script>
+</body>
+
+</html>

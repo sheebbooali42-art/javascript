@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Document</title>
+<style>
+    *{
+        margin: 0px;
+        padding: 0px;
+        box-sizing: border-box;
+    }
+    .card{
+        padding: 20px;
+        background-color: green;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+    <div class="card">1</div>
+    <div class="card">2</div>
+    <div class="card">3</div>
+    <div class="card">4</div>
+    <div class="card">5</div>
+    <div class="card">6</div>
+    <div class="card">7</div>
+    <div class="card">8</div>
+    <div class="card">9</div>
+    <div class="card">10</div>
+    <h1 id="heading">hello</h1>
+    <button>click</button>
+    
+</body>
+<script>
+var h1 = document.querySelector("#heading");
+var btn = document.querySelector("button");
+var cards = document.querySelectorAll(".card");
+
+btn.addEventListener("click", function () {
+    h1.style.background = "blue";
+});
+
+btn.addEventListener("dblclick", function () {
+    h1.style.background = "red";
+});
+
+
+cards.forEach(function(card){
+    card.addEventListener("click", function(){
+        card.style.background = "yellow";
+    });
+});
+
+</script>
+</html>

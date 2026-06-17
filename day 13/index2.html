@@ -1,0 +1,94 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        .container {
+            width: 400px;
+            height: 300px;
+            border: 2px solid red;
+            margin: 50px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+
+
+        }
+
+        .span1 {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="span1">
+            <span>0</span>
+        </div>
+        <div class="">
+            <button id="btn1" onclick="addvalue()">+</button>
+            <button id="btn2" onclick="decresvalue()">-</button>
+            <button id="btn3" onclick="zero()">reset</button>
+        </div>
+
+    </div>
+</body>
+<script>
+    const btn3 = document.getElementById("btn3")
+    const btn2 = document.getElementById("btn2")
+    const btn1 = document.getElementById("btn1")
+    const maintext = document.getElementsByTagName('span')
+    let count = 0;
+
+    addvalue = () => {
+        if (count == 10) {
+            btn1.disabled = true;
+
+        } else {
+            count++;
+            maintext[0].innerHTML = count;
+        };
+
+    };
+    decresvalue = () => {
+        if (count == 0) {
+            btn2.disabled = true;
+
+        } else {
+            count--;
+            maintext[0].innerHTML = count;
+        };
+
+    };
+    zero = () => {
+
+        count = 0;
+        maintext[0].innerHTML = count;
+        btn1.disabled = false;
+        btn2.disabled = false;
+    };
+
+
+
+
+</script>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+
+        .container {
+            width: 600px;
+            height: 300px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            border: 2px solid red;
+        }
+
+        .box {
+            width: 100%;
+            padding: 20px;
+            border: 2px solid black;
+
+        }
+
+        body {
+
+            display: flex;
+            padding: 20px;
+        }
+
+
+        button {
+            width:
+                60px;
+        }
+
+        li {
+            list-style: none;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="box"></div>
+        <h2>ws cube tech jaipur </h2>
+        <ul>
+            <li>ACBD </li>
+            <li>EFGH </li>
+            <li>IJKL </li>
+        </ul>
+        <button>Click me</button>
+    </div>
+
+
+    <div class="container">
+        <div class="box">
+
+        </div>
+        <h2>ws cube tech jodhpur</h2>
+        <ul>
+            <li>web</li>
+            <li>dm</li>
+            <li> da</li>
+        </ul>
+        <button>Click me</button>
+    </div>
+
+    <script>
+        // var btn = document.querySelector('.container button');
+        // btn.addEventListener('click',
+        //     function(){
+        //         btn.parentElement.style.background= 'green';
+        //     }
+        // )
+
+        // var btn = document.querySelector('.container button');
+        // btn.addEventListener('click',
+        //     function(){
+        //         btn.parentElement.style.background= 'yellow';
+        //         btn.previousElementSibling.children[1].style.color= 'red';
+        //     }
+        // )
+
+        var btn = document.querySelector('.container button');
+        btn.addEventListener('click',
+            function () {
+
+                btn.parentElement.nextElementSibling.children[1].style.color = 'red';
+            }
+        )
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Document</title>
+    <style>
+        .card {
+            width: 300px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            background-color: gold;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <button>start</button>
+        <h1>0</h1>
+        <button>stop</button>
+    </div>
+</body>
+<script>
+
+
+    var btn = document.querySelectorAll("button");
+    var h1 = document.querySelector("h1");
+    var count = 0;
+    var intervalName = null;
+    btn[0].addEventListener("click",
+        function () {
+            intervalName = setInterval(
+                function () {
+                    count++;
+                    h1.innerText = count;
+
+                },
+                1000
+            );
+            btn[0].disabled = true;
+        }
+    )
+
+    btn[1].addEventListener("click",
+        function () {
+            clearInterval(intervalName);
+            btn[0].disabled = false;
+        }
+    )
+</script>
+
+</html>

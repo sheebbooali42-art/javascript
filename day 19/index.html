@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        .container {
+
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            margin: 50px auto;
+            justify-content: center;
+        }
+
+        .card {
+            width: 200px;
+            padding: 10px;
+            border: 2px solid green;
+            border-radius: 10px;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 5px;
+            height: auto;
+        }
+
+        button {
+            background-color: darkturquoise;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: none;
+            color: white;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+    </div>
+
+</body>
+<script>
+    var container = document.querySelector(".container")
+    async function getProducts() {
+        var response = await fetch("https://dummyjson.com/products");
+        var data = await response.json()
+        for (var product of data.products) {
+            var div = document.createElement("div");
+            div.classList.add("card");
+            div.innerHTML = `<img src = "${product.thumbnail}" alt = "">
+                 <h3> ${product.title} </h3>
+                 <p> ${product.price} </p>
+                 <button> ${product.category} </button> `
+            container.appendChild(div);
+        }
+
+    }
+    getProducts()
+</script>
+
+</html>

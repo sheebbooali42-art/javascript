@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        body {
+            height: 100vh;
+            cursor: none;
+        }
+
+        .dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid rgb(165, 11, 11);
+            background-color: green;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dot"></div>
+    <script>
+    var dot = document.querySelector(".dot");
+    document.querySelector("body").addEventListener(
+        "mousemove",
+        function (event) {
+            dot.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
+
+        },
+    );
+</script>
+</body>
+
+
+</html>

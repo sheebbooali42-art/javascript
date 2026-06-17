@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .box {
+            width: 200px;
+            height: 200px;
+            border: 2px solid red;
+            margin: 50px auto;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box"></div>
+    <input type="text" id="inp">
+    <script>
+        var inp = document.querySelector("#inp");
+        var box = document.querySelector(".box");
+        inp.addEventListener(
+            "keyup",
+            function (event) {
+                var value = event.target.value;
+                if (event.key === "Enter") {
+                    box.style.backgroundColor = value;
+                }
+            }
+        )
+
+
+    </script>
+
+</body>
+
+</html>
